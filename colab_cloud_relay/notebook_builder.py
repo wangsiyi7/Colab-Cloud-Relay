@@ -748,6 +748,13 @@ class ColabRelayWorker:
 '''
 
 
+def get_baidu_engine_core_source() -> str:
+    """Return the canonical reusable Baidu SVIP10 client + helpers source shared with host apps."""
+    marker = "\nclass ColabRelayWorker:"
+    idx = _WORKER_ENGINE_SRC.find(marker)
+    return _WORKER_ENGINE_SRC[:idx] if idx > 0 else _WORKER_ENGINE_SRC
+
+
 def build_master_worker_notebook(*, github_repo: str = GITHUB_REPO_DEFAULT, relay_subdir: str = DEFAULT_RELAY_SUBDIR) -> dict[str, Any]:
     """Build the standalone permanent queue-driven Colab Worker `.ipynb` (nbformat 4.5, zero secrets)."""
     gh_url = get_colab_github_url(github_repo)
