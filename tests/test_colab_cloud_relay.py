@@ -70,6 +70,14 @@ def test_master_notebook_ast_and_zero_secrets() -> None:
     assert "_compute_final_status" in dumped
     assert "os.sync()" in dumped
 
+    from colab_cloud_relay.notebook_builder import get_baidu_engine_core_source
+
+    core_src = get_baidu_engine_core_source()
+    ast.parse(core_src)
+    for sym in ("class ColabBaiduClient", "def baidu_sign2", "def norm_pan", "def safe_seg", "def is_excluded"):
+        assert sym in core_src
+    assert "class ColabRelayWorker" not in core_src
+
 
 def test_auto_configure_queue_lifecycle_and_fastapi_plugin(
     isolated_relay: dict[str, Path],
